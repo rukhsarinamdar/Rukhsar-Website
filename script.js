@@ -1,48 +1,25 @@
-// Simple contact form handler (demo only)
-document.addEventListener('DOMContentLoaded', function() {
-  // Single-section navigation
-  const navLinks = document.querySelectorAll('.nav-links a');
-  const sections = document.querySelectorAll('main > section');
+// script.js
+document.addEventListener('DOMContentLoaded', () => {
+  /* ---------- Single-section navigation ---------- */
+  const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+  const sections = Array.from(document.querySelectorAll('main > section[id]'));
+
   function showSection(hash) {
+    const target = hash || '#home';
     sections.forEach(sec => {
-      if ('#' + sec.id === hash) {
-        sec.style.display = '';
-      } else {
-        sec.style.display = 'none';
-      }
+      sec.style.display = ('#' + sec.id === target) ? '' : 'none';
     });
+    navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === target));
   }
+
+  // Initial view + respond to clicks/hash changes
+  showSection(location.hash || '#home');
   navLinks.forEach(link => {
-    link.addEventListener('click', function(e) {
+    link.addEventListener('click', (e) => {
       e.preventDefault();
-      const hash = this.getAttribute('href');
+      const hash = link.getAttribute('href');
+      history.pushState(null, '', hash);
       showSection(hash);
-      window.location.hash = hash;
-      // Highlight active menu
-      navLinks.forEach(l => l.classList.remove('active'));
-      this.classList.add('active');
     });
   });
-  // Highlight home by default
-  navLinks.forEach(l => l.classList.remove('active'));
-  if (navLinks[0]) navLinks[0].classList.add('active');
-  // Show home by default
-  showSection('#home');
-
-  // Contact form handler
-  const form = document.querySelector('.contact-form');
-  if (form) {
-    form.addEventListener('submit', function(e) {
-      e.preventDefault();
-      const name = form.querySelector('input[name="name"]').value.trim();
-      const email = form.querySelector('input[name="email"]').value.trim();
-      const message = form.querySelector('textarea[name="message"]').value.trim();
-      if (!name || !email || !message) {
-  alert('All fields are required. Please provide your name, email address, and message to proceed.');
-        return;
-      }
-  alert('Thank you for contacting me. Your message has been received and I will get back to you soon.');
-      form.reset();
-    });
-  }
-});
+  window.addEventLi
